@@ -45,6 +45,10 @@ export const Route = createFileRoute("/")({
         content: "Technology solutions, cybersecurity expertise, and professional development for a digital world.",
       },
       { property: "og:type", content: "website" },
+      {
+        name: "google-site-verification",
+        content: "qpkT78ys9cRX-IUJ06hS-75KKEh1M5D4G0itSQ9VA6k",
+      },
     ],
   }),
   component: Home,
@@ -52,18 +56,6 @@ export const Route = createFileRoute("/")({
 
 /* ---------------- Reveal ---------------- */
 function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    if (!ref.current) return;
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } },
-      { threshold: 0.15 }
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  return { ref, shown };
 }
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const { ref, shown } = useReveal<HTMLDivElement>();
